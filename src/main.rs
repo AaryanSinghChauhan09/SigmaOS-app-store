@@ -13,6 +13,19 @@ fn fail(msg: impl std::fmt::Display) -> ExitCode {
     ExitCode::FAILURE
 }
 
+macro_rules! pout {
+    ($($arg:tt)*) => {{
+        use std::io::Write;
+        let _ = writeln!(std::io::stdout().lock(), $($arg)*);
+    }};
+}
+macro_rules! pout_raw {
+    ($($arg:tt)*) => {{
+        use std::io::Write;
+        let _ = write!(std::io::stdout().lock(), $($arg)*);
+    }};
+}
+
 fn usage() -> ! {
     eprintln!("usage: sigmaos-app-store check|render|fields|new ...");
     std::process::exit(2);
@@ -91,10 +104,10 @@ fn main() -> ExitCode {
                 Err(e) => errors.push(format!("parse: {e}")),
             }
             for w in &warnings {
-                println!("warning: {w}");
+                pout!("warning: {w}");
             }
             if errors.is_empty() {
-                println!("{file}: OK");
+                pout!("{file}: OK");
                 ExitCode::SUCCESS
             } else {
                 for e in &errors {
@@ -111,7 +124,7 @@ fn main() -> ExitCode {
             };
             match sigmaos_app_store::Pkgbuild::parse(&text).and_then(|p| p.render()) {
                 Ok(out) => {
-                    print!("{out}");
+                    pout_raw!("{out}");
                     ExitCode::SUCCESS
                 }
                 Err(e) => fail(e),
@@ -124,7 +137,7 @@ fn main() -> ExitCode {
                 Err(e) => return fail(format!("{file}: {e}")),
             };
             for (k, v) in sigmaos_app_store::parse_fields(&text) {
-                println!("{k} = {}", v.join(" "));
+                pout!("{k} = {}", v.join(" "));
             }
             ExitCode::SUCCESS
         }
@@ -141,19 +154,19 @@ fn main() -> ExitCode {
             match p.and_then(|p| p.render()) {
                 Ok(out) => {
                     // Prepend a build() stub the model cannot express.
-                    print!("{out}");
-                    println!("pkgdesc=\"TODO: package description\"");
-                    println!("url=\"https://example.com\"");
-                    println!("license=(MIT)");
-                    println!("\nbuild() {{");
-                    println!("\tcd \"$srcdir\"");
-                    println!("\t./configure --prefix=/usr");
-                    println!("\tmake");
-                    println!("}}");
-                    println!("\npackage() {{");
-                    println!("\tcd \"$srcdir\"");
-                    println!("\tmake DESTDIR=\"$pkgdir\" install");
-                    println!("}}");
+                    pout_raw!("{out}");
+                    pout!("pkgdesc=\"TODO: package description\"");
+                    pout!("url=\"https://example.com\"");
+                    pout!("license=(MIT)");
+                    pout!("\nbuild() {{");
+                    pout!("\tcd \"$srcdir\"");
+                    pout!("\t./configure --prefix=/usr");
+                    pout!("\tmake");
+                    pout!("}}");
+                    pout!("\npackage() {{");
+                    pout!("\tcd \"$srcdir\"");
+                    pout!("\tmake DESTDIR=\"$pkgdir\" install");
+                    pout!("}}");
                     ExitCode::SUCCESS
                 }
                 Err(e) => fail(e),
