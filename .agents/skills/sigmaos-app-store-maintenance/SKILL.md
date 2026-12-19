@@ -1,6 +1,6 @@
 ---
 name: sigmaos-app-store-maintenance
-description: Maintain SigmaOS-app-store (system): App store: software manager GUI, search, ratings, one-click install, update notifications
+description: "Maintain SigmaOS-app-store (system): App store: software manager GUI, search, ratings, one-click install, update notifications"
 ---
 
 # SigmaOS-app-store Maintenance & Parity Skill
