@@ -7,7 +7,7 @@ description = "App store: software manager GUI, search, ratings, one-click insta
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["sigmaos-app-store"]
 depends_on = []
 
 [maturity]
