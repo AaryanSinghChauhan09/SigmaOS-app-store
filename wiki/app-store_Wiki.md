@@ -4,7 +4,7 @@ App store: software manager GUI, search, ratings, one-click install, update noti
 
 ## Component contract
 
-- **Provides:** component
+- **Provides:** `sigmaos-app-store`
 - **Maturity:** Implemented
 - **Language:** rust
 
