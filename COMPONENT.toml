@@ -4,6 +4,7 @@ tier = 2
 stability = "beta"
 language = "rust"
 description = "App store: software manager GUI, search, ratings, one-click install, update notifications"
+license = "GPL-3.0-or-later"
 upstream = []
 
 [contract]
